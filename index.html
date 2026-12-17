@@ -233,7 +233,6 @@
       .bubble.out { margin-left: auto; background: var(--ink); color: #fff; }
       .chat .note { padding-top: .25rem; font-size: .75rem; color: var(--dim); }
 
-      /* security */
       .sec-grid { margin-top: 3rem; display: grid; gap: 2.25rem 2.5rem; }
       @media (min-width: 768px) { .sec-grid { grid-template-columns: repeat(2, 1fr); } }
       @media (min-width: 1024px) { .sec-grid { grid-template-columns: repeat(3, 1fr); } }
@@ -328,7 +327,6 @@
           <a href="#auto-list">Auto-List</a>
           <a href="#modules">Acquisition</a>
           <a href="#integrations">CRM delivery</a>
-          <a href="#security">Security</a>
           <a href="#pricing">Pricing</a>
           <a href="#faq">FAQ</a>
         </nav>
@@ -359,7 +357,7 @@
             <li><span class="ck">✓</span> 15 qualified conversations in month one, or month two is free</li>
             <li><span class="ck">✓</span> No setup fee</li>
             <li><span class="ck">✓</span> Your salespeople’s own accounts, human-approved changes</li>
-            <li><span class="ck">✓</span> MFA, audit log on every send, data never sold</li>
+            <li><span class="ck">✓</span> Per-salesperson compliance, manager view included</li>
           </ul>
         </div>
 
@@ -479,7 +477,6 @@
             </div>
             <div style="display:flex;flex-wrap:wrap;gap:.75rem;">
               <a class="btn btn-lime btn-lg" href="#book-demo">See the morning report →</a>
-              <a class="btn btn-outline-light btn-lg" href="#security">Manager compliance view</a>
             </div>
           </div>
           <div class="report-card" aria-label="Morning price report preview">
@@ -616,56 +613,6 @@
               </div>
     </section>
 
-    <!-- ── Security ────────────────────────────────────────── -->
-    <section class="block dark-sec" id="security">
-      <div class="wrap">
-        <p class="kicker lime">🛡 SECURITY</p>
-        <h2 class="title" style="max-width:48rem;">You hand us customer data and your Facebook account. We treat it that way.</h2>
-        <p class="lede" style="max-width:42rem;">
-          Dealers have been burned by vendors who shared logins, scraped accounts into a ban, or held the customer
-          list hostage at churn. WorkedUp is built the other way: least-privilege access, a human approving every
-          send that commits a price or an appointment, and a paper trail you can open any time.
-        </p>
-        <p class="sec-pledge">Your data is <span class="lime">never sold</span>, <span class="lime">never used to train AI</span>, and it <span class="lime">leaves with you</span> — in the pilot agreement, not just on this page.</p>
-        <div class="sec-grid">
-          <div class="sec-item">
-            <p class="ic" style="margin:0;">🔑</p>
-            <h3>MFA + role-based access</h3>
-            <p>Multi-factor sign-in required for dealer admins. Owner/GM, GSM, used-car manager, salesperson and WorkedUp operator each see only what their job needs — salespeople see their own leads, the acquisition list stays with managers. No shared logins, ever.</p>
-          </div>
-          <div class="sec-item">
-            <p class="ic" style="margin:0;">🔒</p>
-            <h3>Your store, walled off</h3>
-            <p>Every record belongs to one store, and cross-store access is architecturally blocked — not just hidden in the interface. Data is encrypted in transit (TLS 1.2+) and at rest (AES-256), passwords hashed, secrets kept in a vault and rotated.</p>
-          </div>
-          <div class="sec-item">
-            <p class="ic" style="margin:0;">📜</p>
-            <h3>Audit log on every change</h3>
-            <p>Every price edit, listing change, delete and export: who did it, which store, before and after, and when. Dealer-visible, exportable. If our operator touched your data, you can see it — staff access is logged and time-boxed.</p>
-          </div>
-          <div class="sec-item">
-            <p class="ic" style="margin:0;">💬</p>
-            <h3>TCPA enforced in code</h3>
-            <p>Where lead delivery and acquisition outreach touch a customer, consent status is stored per contact, STOP opt-outs are honored automatically, and quiet hours (8am–9pm local) are enforced by the system — not by someone remembering.</p>
-          </div>
-          <div class="sec-item">
-            <p class="ic" style="margin:0;">🙈</p>
-            <h3>Customer PII kept small</h3>
-            <p>We collect only what listing, compliance and acquisition need. Opening a full customer record is logged. No fake Facebook accounts, no credential sharing, no automation that puts your page at risk — connections run on your own accounts and you can revoke them any time.</p>
-          </div>
-          <div class="sec-item">
-            <p class="ic" style="margin:0;">🛡</p>
-            <h3>Honest about where we are</h3>
-            <p>Privacy policy, DPA and subprocessor list before the first pilot signs. If something goes wrong, affected stores hear from us within 72 hours with a post-mortem. SOC 2 Type I is on the roadmap after our first 10 stores, Type II after that — stated as roadmap until an auditor says otherwise. No fake badges.</p>
-          </div>
-        </div>
-        <div class="sec-actions">
-          <a class="btn btn-lime btn-lg" href="#book-demo">See it in a demo →</a>
-          <p class="fine" style="margin:0;">On exit, your data is returned or deleted within 30 days, certified in writing.</p>
-        </div>
-      </div>
-    </section>
-
     <!-- ── Integrations ────────────────────────────────────── -->
     <section class="block" id="integrations">
       <div class="wrap">
@@ -690,7 +637,7 @@
           </div>
           <div class="rule-item">
             <h3 style="margin-top:0;">Employee access, admin-controlled</h3>
-            <p>GSM/GM invites by email or text and assigns the role — Owner/GM, GSM, Used Car Manager, Acquisition Manager, Salesperson. Each employee sets password + MFA and connects their own Facebook. Salespeople see only their own listings; managers own buy-boxes, posting limits, and the compliance view. When someone leaves, one deactivate ends access and flags their listings for removal or transfer.</p>
+            <p>GSM/GM invites by email or text and assigns the role — Owner/GM, GSM, Used Car Manager, Acquisition Manager, Salesperson. Each employee sets their password and connects their own Facebook. Salespeople see only their own listings; managers own buy-boxes, posting limits, and the compliance view. When someone leaves, one deactivate ends access and flags their listings for removal or transfer.</p>
           </div>
         </div>
         <div style="margin-top:2.5rem;display:flex;flex-wrap:wrap;gap:.75rem;">
@@ -779,10 +726,6 @@
             <p>Yes — that is the point. Every salesperson logs in, connects their own Facebook, and gets a 7:30am morning price report: prices to fix vs. the website, sold units to remove, new units ready to Auto-List. One approved click updates a price; managers see compliance % by salesperson instead of policing screenshots. Founding pilot includes unlimited seats.</p>
           </details>
           <details class="faq">
-            <summary>How secure is our customer data? <span class="chev">▾</span></summary>
-            <p>MFA for admins, role-based access so people see only their job, per-store tenant isolation, encryption in transit and at rest, and a dealer-visible audit log on every send, edit, delete and export. Your data is never sold and never used to train AI, and on exit it is returned or deleted within 30 days, certified in writing. SOC 2 is roadmap — Type I after our first 10 stores — and we say so plainly instead of flashing a badge we have not earned.</p>
-          </details>
-          <details class="faq">
             <summary>What do you need from us to start? <span class="chev">▾</span></summary>
             <p>Your website and doc-fee structure, your top used units, your salespeople connecting their own Facebook accounts, buy-boxes from your used-car manager, and your CRM's ADF lead email if you want lead delivery. The onboarding checklist in the dashboard tracks each step.</p>
           </details>
@@ -854,7 +797,6 @@
             <li><a href="#platform">How it works</a></li>
             <li><a href="#price-sync">Price Sync</a></li>
             <li><a href="#integrations">Integrations</a></li>
-            <li><a href="#security">Security</a></li>
             <li><a href="#pricing">Pricing</a></li>
             <li><a href="#faq">FAQ</a></li>
           </ul>
@@ -864,7 +806,6 @@
           <ul>
             <li><a href="#book-demo">Book a demo</a></li>
             <li><a href="#pricing">Founding pilot</a></li>
-            <li><a href="#security">Security standard</a></li>
             <li><a href="#integrations">CRM lead delivery</a></li>
           </ul>
         </nav>
