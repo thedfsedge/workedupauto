@@ -1,0 +1,982 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="WorkedUp — the done-for-you Marketplace, CRM lead-working, acquisition and equity platform for car dealerships. Every lead. Worked." />
+    <link rel="icon" href="data:," />
+    <title>WorkedUp — Every Lead. Worked. | Marketplace Lead Engine for Dealerships</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f2f7fd; --surface: #ffffff; --surface2: #e6eff9;
+        --text: #082544; --dim: #40607f; --border: #cfdfef;
+        --accent: #0a56b3; --accent-ink: #07407f; --on-accent: #ffffff;
+        --lime: #92d81e; --lime-hover: #7abf12; --on-lime: #082544;
+        --lime-ink: #3d6602; --lime-bg: #eef9d6;
+        --ink: #05284f; --ink2: #0a3a6e; --on-ink: #ffffff; --on-ink-dim: #b9d2ee;
+        --green: #3d6602; --green-bg: #eef9d6;
+        --shadow: 0 1px 2px rgba(5,40,79,.07), 0 8px 24px -12px rgba(5,40,79,.22);
+        --shadow-lg: 0 2px 4px rgba(5,40,79,.1), 0 32px 64px -24px rgba(5,40,79,.4);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #041a33; --surface: #082a50; --surface2: #0d3866;
+          --text: #ffffff; --dim: #b9d2ee; --border: #1d4a7a;
+          --accent: #5ea8f5; --accent-ink: #8cc0f8; --on-accent: #041a33;
+          --lime-ink: #b6f34a; --lime-bg: #2a470b;
+          --ink: #03162c; --ink2: #082a50;
+          --green: #c6f56b; --green-bg: #2a470b;
+          --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.6);
+          --shadow-lg: 0 2px 4px rgba(0,0,0,.5), 0 32px 64px -24px rgba(0,0,0,.8);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+      body {
+        margin: 0; font-family: "Inter", system-ui, -apple-system, sans-serif;
+        -webkit-font-smoothing: antialiased; background: var(--surface); color: var(--text);
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      .font-display { font-family: "Archivo", "Inter", system-ui, sans-serif; }
+      .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+      .wrap { max-width: 80rem; margin: 0 auto; padding-left: 1rem; padding-right: 1rem; }
+      @media (min-width: 768px) { .wrap { padding-left: 2rem; padding-right: 2rem; } }
+      a { color: inherit; }
+      img, svg { display: inline-block; vertical-align: middle; }
+
+      /* ── Nav ── */
+      header.site-nav {
+        position: sticky; top: 0; z-index: 40;
+        border-bottom: 1px solid var(--border);
+        background: color-mix(in srgb, var(--surface) 95%, transparent);
+        backdrop-filter: blur(8px);
+        padding-top: env(safe-area-inset-top, 0px);
+      }
+      .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-top: .75rem; padding-bottom: .75rem; }
+      .nav-links { display: none; align-items: center; gap: 1.75rem; font-size: .875rem; font-weight: 600; }
+      .nav-links a { text-decoration: none; }
+      .nav-links a:hover { color: var(--accent); }
+      @media (min-width: 1024px) { .nav-links { display: flex; } }
+      .logo { display: inline-flex; align-items: center; gap: .625rem; text-decoration: none; }
+      .logo .word { font-family: "Archivo", sans-serif; font-weight: 800; letter-spacing: -.02em; font-size: 22px; line-height: 1; }
+      .logo .word .up { color: var(--lime-ink); }
+      .logo.on-dark .word { color: #fff; }
+      .logo.on-dark .word .up { color: var(--lime); }
+      .logo .tag { display: block; font-family: "Inter", sans-serif; font-size: 11px; font-weight: 500; letter-spacing: 0; margin-top: 4px; color: var(--dim); }
+      .logo.on-dark .tag { color: var(--on-ink-dim); }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+        border-radius: .5rem; padding: .625rem 1rem; font-size: .875rem; font-weight: 600;
+        text-decoration: none; cursor: pointer; border: 1px solid transparent;
+        transition: background .15s, border-color .15s, color .15s;
+      }
+      .btn-accent { background: var(--accent); color: var(--on-accent); }
+      .btn-accent:hover { background: var(--accent-ink); }
+      .btn-lime { background: var(--lime); color: var(--on-lime); }
+      .btn-lime:hover { background: var(--lime-hover); }
+      .btn-outline-light { border-color: rgba(255,255,255,.3); color: #fff; background: transparent; }
+      .btn-outline-light:hover { border-color: #fff; }
+      .btn-outline { border-color: var(--border); background: var(--surface); color: var(--text); }
+      .btn-outline:hover { border-color: var(--dim); }
+      .btn-lg { padding: .875rem 1.5rem; font-size: 1rem; }
+      .nav-login { font-size: .875rem; font-weight: 600; text-decoration: none; padding: .5rem .25rem; }
+      .nav-login:hover { color: var(--accent); }
+      .nav-cta-row { display: flex; align-items: center; gap: .5rem; }
+      @media (min-width: 768px) { .nav-cta-row { gap: 1rem; } }
+
+      /* ── Hero ── */
+      .hero { background: var(--ink); color: var(--on-ink); }
+      .hero-grid { display: grid; gap: 3rem; align-items: center; padding-top: 3.5rem; padding-bottom: 4rem; }
+      @media (min-width: 768px) { .hero-grid { padding-top: 5rem; padding-bottom: 6rem; } }
+      @media (min-width: 1024px) { .hero-grid { grid-template-columns: 1fr 1.15fr; } }
+      .hero-badge {
+        display: inline-flex; align-items: center; gap: .5rem; border: 1px solid rgba(255,255,255,.2);
+        border-radius: 999px; padding: .3rem .75rem; font-size: .75rem; font-weight: 600; letter-spacing: .04em; color: var(--on-ink-dim);
+      }
+      .hero-badge .dot { width: 6px; height: 6px; border-radius: 999px; background: var(--lime); }
+      h1.hero-title { font-family: "Archivo", sans-serif; margin: 1.5rem 0 0; font-size: 3rem; font-weight: 800; line-height: 1.02; letter-spacing: -.02em; }
+      @media (min-width: 768px) { h1.hero-title { font-size: 3.75rem; } }
+      .hero-title .lime { color: var(--lime); }
+      .hero-sub { margin-top: 1.5rem; max-width: 36rem; font-size: 1.125rem; line-height: 1.65; color: var(--on-ink-dim); }
+      .hero-ctas { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: .75rem; }
+      .hero-points { margin: 2rem 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; font-size: .875rem; color: var(--on-ink-dim); }
+      .hero-points li { display: inline-flex; align-items: center; gap: .4rem; }
+      .hero-points .ck { color: var(--lime); font-weight: 700; }
+
+      /* product mock */
+      .mock { background: #fff; color: #082544; border-radius: 1rem; overflow: hidden; box-shadow: var(--shadow-lg); }
+      .mock-bar { display: flex; align-items: center; gap: .5rem; border-bottom: 1px solid #cfdfef; background: #f2f7fd; padding: .6rem 1rem; }
+      .mock-bar .d { width: 10px; height: 10px; border-radius: 999px; background: #cfdfef; }
+      .mock-bar .addr { margin-left: .5rem; background: #fff; border-radius: .375rem; padding: .25rem .625rem; font-size: .75rem; font-weight: 500; color: #40607f; }
+      .mock-body { display: grid; grid-template-columns: 52px 1fr; }
+      .mock-body > * { min-width: 0; }
+      @media (max-width: 639px) {
+        .mock-main .row-head { flex-wrap: wrap; row-gap: .5rem; }
+        .funnel .fl { width: 5.25rem; }
+        .mock-bar .addr { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      }
+      @media (min-width: 640px) { .mock-body { grid-template-columns: 168px 1fr; } }
+      .mock-side { background: #05284f; color: #b9d2ee; padding: .75rem; }
+      .mock-side ul { list-style: none; margin: 1.25rem 0 0; padding: 0; font-size: 13px; font-weight: 500; }
+      .mock-side li { display: flex; align-items: center; gap: .625rem; border-radius: .375rem; padding: .4rem .5rem; }
+      .mock-side li.active { background: rgba(255,255,255,.1); color: #fff; }
+      .mock-side .lbl { display: none; }
+      @media (min-width: 640px) { .mock-side .lbl { display: block; } .mock-side .brand-word { display: inline; } }
+      .mock-side .brand-word { display: none; font-family: "Archivo", sans-serif; font-weight: 800; color: #fff; letter-spacing: -.02em; }
+      .mock-main { padding: 1rem; }
+      @media (min-width: 640px) { .mock-main { padding: 1.25rem; } }
+      .mock-main .row-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+      .pill { display: inline-flex; align-items: center; gap: .3rem; border-radius: 999px; padding: .15rem .625rem; font-size: .75rem; font-weight: 600; white-space: nowrap; }
+      .pill-green { background: #eef9d6; color: #3d6602; }
+      .pill-blue { background: #e6eff9; color: #07407f; }
+      .stat-grid { margin-top: 1rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; }
+      @media (min-width: 640px) { .stat-grid { gap: .75rem; } }
+      .stat-cell { border: 1px solid #cfdfef; border-radius: .5rem; padding: .625rem; }
+      .stat-cell .n { font-family: "Archivo", sans-serif; font-size: 1.25rem; font-weight: 800; }
+      @media (min-width: 640px) { .stat-cell .n { font-size: 1.5rem; } }
+      .stat-cell .l { font-size: 11px; font-weight: 500; color: #40607f; }
+      .funnel { margin-top: 1rem; display: grid; gap: .5rem; }
+      .funnel .fr { display: flex; align-items: center; gap: .75rem; font-size: .75rem; }
+      .funnel .fl { width: 6rem; flex-shrink: 0; font-weight: 500; color: #40607f; }
+      .funnel .track { height: 8px; flex: 1; border-radius: 999px; background: #e6eff9; overflow: hidden; }
+      .funnel .fill { height: 8px; border-radius: 999px; background: #84cc16; }
+      .funnel .fv { font-family: "IBM Plex Mono", monospace; font-weight: 600; }
+      .mock-leads { margin-top: 1rem; border-top: 1px solid #cfdfef; }
+      .mock-leads .lr { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .6rem 0; border-bottom: 1px solid #cfdfef; font-size: .875rem; }
+      .mock-leads .lr:last-child { border-bottom: 0; }
+      .mock-leads .nm { display: block; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .mock-leads .vh { display: block; font-size: .75rem; color: #40607f; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .mock-note { margin-top: .75rem; font-size: .75rem; font-weight: 500; color: #40607f; }
+
+      /* proof strip */
+      .proof { border-top: 1px solid rgba(255,255,255,.1); }
+      .proof-grid { display: grid; gap: 1.5rem; padding-top: 2rem; padding-bottom: 2rem; }
+      @media (min-width: 768px) { .proof-grid { grid-template-columns: 1.2fr repeat(4, 1fr); align-items: center; } }
+      .proof .big { font-family: "Archivo", sans-serif; font-size: 1.875rem; font-weight: 800; color: var(--lime); }
+      .proof .cap { margin-top: .15rem; font-size: .875rem; color: var(--on-ink-dim); }
+      .proof .lead { font-size: .875rem; font-weight: 600; line-height: 1.45; }
+      .proof .lead span { font-weight: 400; color: var(--on-ink-dim); }
+
+      /* ── Sections ── */
+      section.block { padding-top: 4rem; padding-bottom: 4rem; }
+      @media (min-width: 768px) { section.block { padding-top: 6rem; padding-bottom: 6rem; } }
+      .kicker { font-size: .875rem; font-weight: 700; letter-spacing: .12em; color: var(--accent); margin: 0; }
+      .kicker.lime { color: var(--lime); }
+      h2.title { font-family: "Archivo", sans-serif; margin: .75rem 0 0; font-size: 2.25rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; }
+      @media (min-width: 768px) { h2.title { font-size: 3rem; } }
+      .lede { margin-top: 1rem; font-size: 1.125rem; line-height: 1.65; color: var(--dim); }
+      .cols3 { margin-top: 3rem; display: grid; gap: 2.5rem; }
+      @media (min-width: 768px) { .cols3 { grid-template-columns: repeat(3, 1fr); } }
+      .rule-item { border-top: 2px solid var(--text); padding-top: 1.25rem; }
+      .rule-item.on-dark { border-top-color: rgba(255,255,255,.15); }
+      .rule-item h3 { font-family: "Archivo", sans-serif; margin: .5rem 0 0; font-size: 1.25rem; font-weight: 700; }
+      .rule-item p { margin-top: .5rem; line-height: 1.65; color: var(--dim); }
+      .on-dark-sec .rule-item p { color: var(--on-ink-dim); }
+      .rule-item .num { font-family: "IBM Plex Mono", monospace; font-size: .875rem; font-weight: 600; color: var(--lime-ink); margin: 0; }
+      .dark-sec { background: var(--ink); color: var(--on-ink); }
+      .dark-sec .lede { color: var(--on-ink-dim); }
+      .dark-sec .title .lime { color: var(--lime); }
+
+      /* morning report card */
+      .split { display: grid; gap: 2.5rem; align-items: start; }
+      @media (min-width: 1024px) { .split { grid-template-columns: 1fr 1fr; } .split.center { align-items: center; } }
+      .report-card { background: #fff; color: #082544; border-radius: 1rem; overflow: hidden; box-shadow: var(--shadow-lg); }
+      .report-head { border-bottom: 1px solid #cfdfef; background: #f2f7fd; padding: .875rem 1.25rem; }
+      .report-head .t { font-family: "Archivo", sans-serif; font-weight: 700; }
+      .report-head .s { font-size: .875rem; color: #40607f; }
+      .report-rows { }
+      .report-row { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .875rem 1.25rem; border-bottom: 1px solid #cfdfef; }
+      .report-row .v { display: block; font-size: .875rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .report-row .st { display: block; font-size: .75rem; color: #40607f; }
+      .chip-btn { flex-shrink: 0; border-radius: .375rem; background: #0a56b3; color: #fff; padding: .4rem .75rem; font-size: .75rem; font-weight: 700; }
+      .chip-btn.ghost { background: transparent; border: 1px solid #cfdfef; color: #082544; }
+      .report-foot { padding: .75rem 1.25rem; font-size: .75rem; color: #40607f; }
+      .stack-items { display: grid; gap: 2rem; }
+      .stack-items .rule-item h3 { margin-top: 0; }
+
+      /* generic card + tables */
+      .card { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; overflow: hidden; box-shadow: var(--shadow); }
+      .card-head { border-bottom: 1px solid var(--border); background: color-mix(in srgb, var(--surface2) 60%, transparent); padding: .75rem 1.25rem; }
+      .card-head p { margin: 0; font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--dim); }
+      table.mini { width: 100%; text-align: left; font-size: .875rem; border-collapse: collapse; }
+      table.mini th { padding: .625rem 1rem; font-size: .75rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--dim); border-bottom: 1px solid var(--border); background: color-mix(in srgb, var(--surface2) 60%, transparent); }
+      table.mini td { padding: .75rem 1rem; border-bottom: 1px solid var(--border); color: var(--dim); }
+      table.mini tr:last-child td { border-bottom: 0; }
+      table.mini td:first-child { font-weight: 600; color: var(--text); }
+      .table-scroll { overflow-x: auto; }
+      .checks { margin: 1.5rem 0 0; padding: 0; list-style: none; display: grid; gap: .625rem; }
+      .checks li { display: flex; gap: .625rem; font-weight: 500; line-height: 1.5; }
+      .checks .ck { color: var(--lime-ink); font-weight: 700; flex-shrink: 0; }
+      .text-link { display: inline-flex; align-items: center; gap: .5rem; margin-top: 1.5rem; font-weight: 600; color: var(--accent); text-decoration: none; }
+      .text-link:hover { text-decoration: underline; }
+
+      /* module rows */
+      .modules { background: var(--bg); }
+      .module-list { display: grid; gap: 5rem; }
+      .module-row { display: grid; gap: 2.5rem; align-items: center; }
+      @media (min-width: 1024px) { .module-row { grid-template-columns: 1fr 1fr; } .module-row.flip .mod-copy { order: 2; } .module-row.flip .mod-visual { order: 1; } }
+      .mod-kicker { display: inline-flex; align-items: center; gap: .625rem; font-size: .875rem; font-weight: 700; letter-spacing: .1em; color: var(--accent); margin: 0; }
+      .mod-kicker .ic { display: grid; place-items: center; width: 36px; height: 36px; border-radius: .5rem; background: var(--ink); color: var(--lime); font-size: 17px; }
+      .mod-copy h3 { font-family: "Archivo", sans-serif; margin: 1rem 0 0; font-size: 1.875rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; }
+      @media (min-width: 768px) { .mod-copy h3 { font-size: 2.25rem; } }
+      .mod-copy > p { margin-top: 1rem; font-size: 1.125rem; line-height: 1.65; color: var(--dim); }
+      .chat { padding: 1rem; display: grid; gap: .625rem; }
+      .bubble { max-width: 85%; border-radius: 1rem; padding: .625rem 1rem; font-size: .875rem; line-height: 1.5; }
+      .bubble.in { background: var(--surface2); }
+      .bubble.out { margin-left: auto; background: var(--ink); color: #fff; }
+      .chat .note { padding-top: .25rem; font-size: .75rem; color: var(--dim); }
+
+      /* security */
+      .sec-grid { margin-top: 3rem; display: grid; gap: 2.25rem 2.5rem; }
+      @media (min-width: 768px) { .sec-grid { grid-template-columns: repeat(2, 1fr); } }
+      @media (min-width: 1024px) { .sec-grid { grid-template-columns: repeat(3, 1fr); } }
+      .sec-item { border-top: 2px solid rgba(255,255,255,.15); padding-top: 1.25rem; }
+      .sec-item .ic { display: grid; place-items: center; width: 40px; height: 40px; border-radius: .5rem; background: rgba(255,255,255,.1); color: var(--lime); font-size: 19px; }
+      .sec-item h3 { font-family: "Archivo", sans-serif; margin: .75rem 0 0; font-size: 1.25rem; font-weight: 700; }
+      .sec-item p { margin-top: .5rem; line-height: 1.65; color: var(--on-ink-dim); }
+      .sec-pledge { font-family: "Archivo", sans-serif; margin-top: 2rem; max-width: 48rem; font-size: 1.5rem; font-weight: 800; line-height: 1.35; }
+      .sec-pledge .lime { color: var(--lime); }
+      .sec-actions { margin-top: 3rem; display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+      .sec-actions .fine { font-size: .875rem; color: var(--on-ink-dim); }
+
+      /* integrations */
+      .crm-strip { margin: 2.5rem auto 0; max-width: 64rem; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem 2rem; text-align: center; align-items: center; }
+      @media (min-width: 768px) { .crm-strip { grid-template-columns: repeat(3, 1fr); } }
+      .crm-strip p { margin: 0; font-family: "Archivo", sans-serif; font-size: 1.25rem; font-weight: 800; letter-spacing: -.02em; color: var(--dim); }
+      @media (min-width: 768px) { .crm-strip p { font-size: 1.5rem; } }
+
+      /* pricing */
+      .price-rows { margin-top: 2.5rem; font-size: 15px; }
+      .price-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem; border-top: 1px solid rgba(255,255,255,.15); padding: 1rem 0; color: var(--on-ink-dim); }
+      .price-row .amt { font-family: "Archivo", sans-serif; font-size: 1.25rem; font-weight: 800; }
+      .price-row.ours { color: #fff; }
+      .price-row.ours .amt { color: var(--lime); }
+      .price-row .sub { display: block; font-size: .875rem; font-weight: 400; opacity: .8; }
+      .price-row .nm { font-weight: 400; }
+      .price-row.ours .nm { font-weight: 700; }
+      .pilot-card { background: #fff; color: #082544; border-radius: 1rem; padding: 2rem; box-shadow: var(--shadow-lg); }
+      .pilot-card .top { display: flex; align-items: center; justify-content: space-between; }
+      .pilot-card .lab { font-size: .875rem; font-weight: 700; letter-spacing: .1em; color: #0a56b3; margin: 0; }
+      .pilot-card .price { font-family: "Archivo", sans-serif; margin: 1rem 0 0; font-size: 3.75rem; font-weight: 800; letter-spacing: -.02em; line-height: 1; }
+      .pilot-card .price span { font-size: 1.25rem; font-weight: 700; color: #40607f; }
+      .pilot-card ul { margin: 1.5rem 0 0; padding: 0; list-style: none; display: grid; gap: .75rem; font-size: 15px; }
+      .pilot-card ul li { display: flex; gap: .625rem; line-height: 1.5; }
+      .pilot-card ul .ck { color: #3d6602; font-weight: 700; flex-shrink: 0; }
+      .pilot-card .btn { width: 100%; margin-top: 2rem; background: #0a56b3; color: #fff; }
+      .pilot-card .btn:hover { background: #07407f; }
+      .pilot-card .fine { margin-top: .75rem; text-align: center; font-size: .75rem; color: #40607f; }
+
+      /* faq */
+      .faq-wrap { max-width: 56rem; }
+      details.faq { border-bottom: 1px solid var(--border); }
+      details.faq:first-of-type { border-top: 1px solid var(--border); }
+      details.faq summary {
+        display: flex; cursor: pointer; list-style: none; align-items: center; justify-content: space-between; gap: 1rem;
+        padding: 1rem 0; font-family: "Archivo", sans-serif; font-size: 1.125rem; font-weight: 700;
+      }
+      details.faq summary::-webkit-details-marker { display: none; }
+      details.faq summary .chev { color: var(--dim); transition: transform .2s; flex-shrink: 0; }
+      details.faq[open ] summary .chev { transform: rotate(180deg); }
+      details.faq p { margin: 0; padding-bottom: 1.25rem; line-height: 1.65; color: var(--dim); }
+
+      /* demo form */
+      .demo-sec { background: var(--bg); }
+      .demo-grid { display: grid; gap: 2.5rem; align-items: start; }
+      @media (min-width: 1024px) { .demo-grid { grid-template-columns: 1fr 1fr; } }
+      form.demo { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; box-shadow: var(--shadow); padding: 1.5rem; display: grid; gap: 1rem; }
+      form.demo label { display: grid; gap: .375rem; font-size: .875rem; font-weight: 600; }
+      form.demo input, form.demo select, form.demo textarea {
+        font: inherit; font-weight: 400; color: var(--text);
+        border: 1px solid var(--border); border-radius: .5rem; background: var(--surface);
+        padding: .625rem .75rem; width: 100%;
+      }
+      form.demo input:focus, form.demo select:focus, form.demo textarea:focus { outline: 2px solid var(--accent); outline-offset: 0; border-color: var(--accent); }
+      form.demo .fine { font-size: .75rem; color: var(--dim); margin: 0; }
+
+      /* footer */
+      footer { background: var(--ink); color: var(--on-ink); }
+      .foot-grid { display: grid; gap: 2.5rem; padding-top: 3.5rem; padding-bottom: 3.5rem; }
+      @media (min-width: 768px) { .foot-grid { grid-template-columns: 1.4fr 1fr 1fr 1fr; } }
+      .foot-grid h4 { margin: 0; font-size: .875rem; font-weight: 700; letter-spacing: .04em; }
+      .foot-grid ul { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: .625rem; font-size: .875rem; color: var(--on-ink-dim); }
+      .foot-grid ul a { text-decoration: none; }
+      .foot-grid ul a:hover { color: #fff; }
+      .foot-desc { margin-top: 1rem; max-width: 20rem; font-size: .875rem; line-height: 1.65; color: var(--on-ink-dim); }
+      .foot-base { border-top: 1px solid rgba(255,255,255,.1); }
+      .foot-base .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; padding-top: 1.25rem; padding-bottom: 1.25rem; font-size: .75rem; color: var(--on-ink-dim); }
+      .foot-base p { margin: 0; }
+    </style>
+  </head>
+  <body>
+    <!-- ── Nav ─────────────────────────────────────────────── -->
+    <header class="site-nav">
+      <div class="wrap nav-inner">
+        <a class="logo" href="#top" aria-label="WorkedUp home">
+          <svg width="34" height="34" viewBox="0 0 36 36" role="img" aria-label="WorkedUp logo"><rect x="0" y="0" width="36" height="36" rx="9" fill="#05284f"/><path d="M6.5 10.5 L11 25 L15.5 13.5 L19.8 25" fill="none" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.8 25 L26.5 9.5" fill="none" stroke="#92d81e" stroke-width="3.4" stroke-linecap="round"/><path d="M21.4 9.2 L26.7 9.2 L26.7 14.5" fill="none" stroke="#92d81e" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="word">Worked<span class="up">Up</span></span>
+        </a>
+        <nav class="nav-links" aria-label="Site">
+          <a href="#platform">Platform</a>
+          <a href="#price-sync">Price Sync</a>
+          <a href="#auto-list">Auto-List</a>
+          <a href="#modules">Modules</a>
+          <a href="#integrations">Integrations</a>
+          <a href="#security">Security</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <div class="nav-cta-row">
+          <a class="nav-login" href="#book-demo">Log in</a>
+          <a class="btn btn-accent" href="#book-demo">Book a demo</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- ── Hero ────────────────────────────────────────────── -->
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="hero-badge"><span class="dot"></span> MARKETPLACE · CRM · ACQUISITION · EQUITY</p>
+          <h1 class="hero-title">Your Marketplace leads are dying in Messenger. <span class="lime">We work them.</span></h1>
+          <p class="hero-sub">
+            WorkedUp lists your best used units, reconciles every price to your website daily, works every
+            conversation inside your CRM to an appointment, hands your used-car manager a ranked buy list every
+            morning, and mines your previous buyers — judged on appointments, not likes.
+          </p>
+          <div class="hero-ctas">
+            <a class="btn btn-lime btn-lg" href="#book-demo">Book a demo →</a>
+            <a class="btn btn-outline-light btn-lg" href="#platform">See how it works</a>
+          </div>
+          <ul class="hero-points">
+            <li><span class="ck">✓</span> 15 qualified conversations in month one, or month two is free</li>
+            <li><span class="ck">✓</span> No setup fee</li>
+            <li><span class="ck">✓</span> Your accounts, human-approved sends</li>
+            <li><span class="ck">✓</span> MFA, audit log on every send, data never sold</li>
+          </ul>
+        </div>
+
+        <!-- Product preview -->
+        <div class="mock" aria-label="WorkedUp dashboard preview">
+          <div class="mock-bar">
+            <span class="d"></span><span class="d"></span><span class="d"></span>
+            <span class="addr">app.workedupauto.com — Ferguson Buick GMC</span>
+          </div>
+          <div class="mock-body">
+            <div class="mock-side">
+              <span style="display:flex;align-items:center;gap:.5rem;">
+                <svg width="26" height="26" viewBox="0 0 36 36" aria-hidden="true"><rect x="0" y="0" width="36" height="36" rx="9" fill="#0a3a6e"/><path d="M6.5 10.5 L11 25 L15.5 13.5 L19.8 25" fill="none" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.8 25 L26.5 9.5" fill="none" stroke="#92d81e" stroke-width="3.4" stroke-linecap="round"/><path d="M21.4 9.2 L26.7 9.2 L26.7 14.5" fill="none" stroke="#92d81e" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span class="brand-word">Worked<span style="color:#92d81e;">Up</span></span>
+              </span>
+              <ul>
+                <li class="active"><span aria-hidden="true">▦</span><span class="lbl">Overview</span></li>
+                <li><span aria-hidden="true">🚗</span><span class="lbl">Listings</span></li>
+                <li><span aria-hidden="true">💬</span><span class="lbl">Leads</span></li>
+                <li><span aria-hidden="true">🎯</span><span class="lbl">Acquisition</span></li>
+                <li><span aria-hidden="true">👥</span><span class="lbl">Outreach</span></li>
+                <li><span aria-hidden="true">📣</span><span class="lbl">Content</span></li>
+              </ul>
+            </div>
+            <div class="mock-main">
+              <div class="row-head">
+                <p class="font-display" style="margin:0;font-weight:700;">Weekly proof report</p>
+                <span class="pill pill-green">✓ 26 prices matched</span>
+              </div>
+              <div class="stat-grid">
+                <div class="stat-cell"><p class="n" style="margin:0;">61</p><p class="l" style="margin:0;">Conversations</p></div>
+                <div class="stat-cell"><p class="n" style="margin:0;">23</p><p class="l" style="margin:0;">Appointments</p></div>
+                <div class="stat-cell"><p class="n" style="margin:0;">15</p><p class="l" style="margin:0;">Shown</p></div>
+                <div class="stat-cell"><p class="n" style="margin:0;">8</p><p class="l" style="margin:0;">Sold</p></div>
+              </div>
+              <div class="funnel">
+                <div class="fr"><span class="fl">Conversations</span><span class="track"><span class="fill" style="display:block;width:100%;"></span></span><span class="fv">61</span></div>
+                <div class="fr"><span class="fl">Appointments</span><span class="track"><span class="fill" style="display:block;width:38%;"></span></span><span class="fv">23</span></div>
+                <div class="fr"><span class="fl">Shown</span><span class="track"><span class="fill" style="display:block;width:25%;"></span></span><span class="fv">15</span></div>
+                <div class="fr"><span class="fl">Sold</span><span class="track"><span class="fill" style="display:block;width:13%;"></span></span><span class="fv">8</span></div>
+              </div>
+              <div class="mock-leads">
+                <div class="lr"><span style="min-width:0;"><span class="nm">Sample lead — truck buyer</span><span class="vh">2022 Sierra 2500HD Denali</span></span><span class="pill pill-blue">Appointment</span></div>
+                <div class="lr"><span style="min-width:0;"><span class="nm">Sample lead — first response</span><span class="vh">2021 Silverado 1500 LT</span></span><span class="pill pill-blue">New</span></div>
+                <div class="lr"><span style="min-width:0;"><span class="nm">Sample lead — trade-in</span><span class="vh">2020 Acadia SLT</span></span><span class="pill pill-blue">Qualified</span></div>
+              </div>
+              <p class="mock-note">↗ Dashboard preview — sample leads, labeled as sample in the product.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- proof strip -->
+      <div class="proof">
+        <div class="wrap proof-grid">
+          <p class="lead" style="margin:0;">Built inside a working dealership —<br /><span>Ferguson Buick GMC, Norman, OK · Dec 2026</span></p>
+          <div><p class="big" style="margin:0;">26</p><p class="cap">listings price-matched daily</p></div>
+          <div><p class="big" style="margin:0;">4,672</p><p class="cap">page followers</p></div>
+          <div><p class="big" style="margin:0;">754K</p><p class="cap">page views / 28 days</p></div>
+          <div><p class="big" style="margin:0;">&lt; 2 min</p><p class="cap">first-response goal</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── How it works ────────────────────────────────────── -->
+    <section class="block" id="platform">
+      <div class="wrap">
+        <p class="kicker">THE PLATFORM</p>
+        <h2 class="title" style="max-width:48rem;">Posting cars is a commodity. Working the leads is the business.</h2>
+        <p class="lede" style="max-width:42rem;">Every store can get inventory onto Marketplace. Almost none answer fast, follow up on day 4, re-alert on a price drop, or keep two buyers from being promised the same truck. That is the whole job — and it is the job WorkedUp does.</p>
+        <div class="cols3">
+          <div class="rule-item">
+            <p class="num">01</p>
+            <h3>List it right, price it right</h3>
+            <p>Your top 30–50 used units live on Marketplace in a proven format. Prices reconcile to your website total every day — doc fee included, never stacked on top. Sold units come down the same day.</p>
+          </div>
+          <div class="rule-item">
+            <p class="num">02</p>
+            <h3>Work every conversation</h3>
+            <p>Each message becomes a CRM lead with a live-verified price, a qualification pass, and a follow-up cadence on days 1, 2, 4, 7, 14 and 30. Price drops re-alert the exact buyer who asked.</p>
+          </div>
+          <div class="rule-item">
+            <p class="num">03</p>
+            <h3>Prove it every Monday</h3>
+            <p>One report a GSM can trust: conversations, appointments set, shown, sold — plus acquisition targets delivered and bought. No vanity metrics, no screenshot theater.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Employee price sync ─────────────────────────────── -->
+    <section class="block dark-sec on-dark-sec" id="price-sync">
+      <div class="wrap">
+        <p class="kicker lime">EMPLOYEE ACCOUNTS · PRICE SYNC</p>
+        <h2 class="title" style="max-width:56rem;">Every salesperson. Every price. <span class="lime">Matched to your website.</span></h2>
+        <p class="lede" style="max-width:48rem;">
+          Your store has 5–15 salespeople listing on personal Marketplace accounts, and prices drift the day the
+          website moves. Stale prices mean angry customers, blown appointments, and “bait” accusations — while
+          managers police screenshots. WorkedUp gives every salesperson an account, connects their own Facebook,
+          and closes the loop every morning.
+        </p>
+        <div class="split" style="margin-top:3rem;">
+          <div class="stack-items">
+            <div class="rule-item on-dark">
+              <h3>The 7:30am morning price report</h3>
+              <p>Each salesperson gets one message: “3 prices to fix, 1 sold unit to remove, 2 new units ready to list.” One tap opens their queue — listing price vs. website price, side by side. Sold-unit alerts go out same-day, not next morning.</p>
+            </div>
+            <div class="rule-item on-dark">
+              <h3>One-click updates, human-approved</h3>
+              <p>“Update” or “Update all” applies the website total — doc fee included, never stacked — with the salesperson's click. That click is the compliance: no fake accounts, no credential sharing, no silent automation putting anyone's account at risk. Every change lands in the audit log.</p>
+            </div>
+            <div class="rule-item on-dark">
+              <h3>Manager compliance view</h3>
+              <p>Store compliance % by salesperson: who fixed, who ignored, how long a stale price has been sitting. Monday-meeting material, not screenshot policing. Salespeople see their own queue and the leaderboard — never each other's leads or customer data.</p>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:.75rem;">
+              <a class="btn btn-lime btn-lg" href="#book-demo">See the morning report →</a>
+              <a class="btn btn-outline-light btn-lg" href="#security">Manager compliance view</a>
+            </div>
+          </div>
+          <div class="report-card" aria-label="Morning price report preview">
+            <div class="report-head">
+              <p class="t" style="margin:0;">☀️ Morning price report — Sample salesperson</p>
+              <p class="s" style="margin:.15rem 0 0;">7:30 AM · 2 prices to fix · 1 sold unit to remove</p>
+            </div>
+            <div class="report-rows">
+              <div class="report-row">
+                <span style="min-width:0;"><span class="v">2023 GMC Sierra 1500 AT4</span><span class="st">Listed $52,900 → website $51,697</span></span>
+                <span class="chip-btn">Update</span>
+              </div>
+              <div class="report-row">
+                <span style="min-width:0;"><span class="v">2021 Ford F-150 Lariat</span><span class="st">Listed $38,400 → website $37,997</span></span>
+                <span class="chip-btn">Update</span>
+              </div>
+              <div class="report-row">
+                <span style="min-width:0;"><span class="v">2022 Ram 3500 Limited Longhorn</span><span class="st">Sold — still listed</span></span>
+                <span class="chip-btn ghost">Remove</span>
+              </div>
+              <div class="report-row">
+                <span style="min-width:0;"><span class="v">2024 GMC Acadia Elevation</span><span class="st">Matched to website ✓</span></span>
+                <span class="pill pill-green">Live</span>
+              </div>
+              <div class="report-row">
+                <span style="min-width:0;"><span class="v">2019 Chevrolet Silverado 1500 RST</span><span class="st">Matched to website ✓</span></span>
+                <span class="pill pill-green">Live</span>
+              </div>
+            </div>
+            <p class="report-foot" style="margin:0;">Sample queue shown — in the product, each salesperson works their own live queue with Update / Update all.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Auto-List ───────────────────────────────────────── -->
+    <section class="block" id="auto-list">
+      <div class="wrap split center">
+        <div>
+          <p class="kicker">AUTO-LIST</p>
+          <h2 class="title">Salespeople list used inventory from inside WorkedUp.</h2>
+          <p class="lede">
+            No more screenshot-and-retype posting tools. A salesperson picks from the manager-approved inventory
+            pool, WorkedUp generates the listing — photos in order, hook title, features from the feed, price set
+            to the website total including doc fee — and one approved click publishes it to their own Marketplace.
+          </p>
+          <ul class="checks">
+            <li><span class="ck">✓</span> Manager-approved pool — aged units first, or all used</li>
+            <li><span class="ck">✓</span> Duplicate guard: three salespeople can list one unit, nobody lists it twice</li>
+            <li><span class="ck">✓</span> Manager-set cap on active listings per salesperson</li>
+            <li><span class="ck">✓</span> Messages route to that salesperson + your CRM, with follow-up cadence behind it</li>
+          </ul>
+          <a class="btn btn-accent btn-lg" href="#book-demo" style="margin-top:1.75rem;">Try Auto-List →</a>
+        </div>
+        <div class="card" aria-label="Auto-List generated listing preview">
+          <div class="card-head"><p>Generated listing preview</p></div>
+          <div style="padding:1.25rem;">
+            <p class="font-display" style="margin:0;font-size:1.25rem;font-weight:800;line-height:1.3;">🚨 2023 GMC Sierra 1500 AT4 — CarbonPro Bed + Sunroof! 🚨</p>
+            <p class="mono" style="margin:.5rem 0 0;font-size:1.5rem;font-weight:600;">$51,697 <span style="font-family:Inter,sans-serif;font-size:.875rem;font-weight:500;color:var(--dim);">incl. $699 doc fee</span></p>
+            <p style="margin:.5rem 0 0;font-size:.875rem;color:var(--dim);">Used 2023 GMC Sierra 1500 AT4, 31,240 miles.</p>
+            <p style="margin:.75rem 0 0;font-size:.875rem;font-weight:700;">Features</p>
+            <ul style="margin:.25rem 0 0;padding:0;list-style:none;font-size:.875rem;color:var(--dim);display:grid;gap:.25rem;">
+              <li>• 6.2L V8 · 4WD</li>
+              <li>• CarbonPro composite bed</li>
+              <li>• Power sunroof</li>
+              <li>• Heated &amp; ventilated leather seats</li>
+              <li>• MultiPro tailgate</li>
+            </ul>
+            <p style="margin:.75rem 0 0;font-size:.875rem;color:var(--dim);">For sale by dealer · $699 doc fee included in price</p>
+            <p style="margin:1rem 0 0;"><span class="pill pill-green">✓ Price = website total · duplicate-checked</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Modules ─────────────────────────────────────────── -->
+    <section class="block modules" id="modules">
+      <div class="wrap module-list">
+
+        <div class="module-row">
+          <div class="mod-copy">
+            <p class="mod-kicker"><span class="ic">🚗</span> MODULE 01 — MARKETPLACE SALES ENGINE</p>
+            <h3>Listings that never go stale</h3>
+            <p>Daily reconciliation against your website, a health score per unit, and stale-listing refresh before aging inventory dies quietly. When a price drops, the buyers who asked about that exact unit hear about it first.</p>
+            <ul class="checks">
+              <li><span class="ck">✓</span> Daily price match to site totals</li>
+              <li><span class="ck">✓</span> Sold units removed same day</li>
+              <li><span class="ck">✓</span> Health score + boost kill-rules per unit</li>
+            </ul>
+          </div>
+          <div class="mod-visual card">
+            <div class="table-scroll">
+              <table class="mini">
+                <thead><tr><th>Unit</th><th>Listed</th><th>Site</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td>2023 Sierra 1500 AT4</td><td>$51,697</td><td>$51,697</td><td>Matched</td></tr>
+                  <tr><td>2022 Ram 3500 Longhorn</td><td>$57,697</td><td>$57,697</td><td>Matched</td></tr>
+                  <tr><td>2021 Silverado 2500HD LTZ</td><td>$28,697</td><td>$28,697</td><td>Matched</td></tr>
+                  <tr><td>2024 Acadia Elevation</td><td>$33,697</td><td>$33,697</td><td>Matched</td></tr>
+                  <tr><td>2020 Jeep Wrangler Unlimited</td><td>$29,697</td><td>$29,697</td><td>Matched</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="module-row flip">
+          <div class="mod-copy">
+            <p class="mod-kicker"><span class="ic">💬</span> MODULE 02 — LEADS WORKED IN YOUR CRM</p>
+            <h3>Every lead. Worked. Inside the CRM you already run.</h3>
+            <p>Marketplace conversations land in your CRM as real leads — trade, timeline and finance captured to fields, appointment pushed to the desk, and a collision guard so one truck is never promised to two buyers. A manager picks first-shot order; the system enforces it.</p>
+            <ul class="checks">
+              <li><span class="ck">✓</span> First response in minutes, price live-verified</li>
+              <li><span class="ck">✓</span> Cadence days 1/2/4/7/14/30 + sold-unit pivots</li>
+              <li><span class="ck">✓</span> Same-vehicle collision guard</li>
+            </ul>
+          </div>
+          <div class="mod-visual card">
+            <div class="chat">
+              <div class="bubble in">Is the Sierra still available? What's your best price?</div>
+              <div class="bubble out">It is — $57,697 total, doc fee already included, same as our website. Do you have a trade, and when could you come see it?</div>
+              <div class="bubble in">I have a 2018 F-150. Saturday morning works.</div>
+              <p class="note" style="margin:0;">Sample conversation — AI drafts, a human approves every send.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="module-row">
+          <div class="mod-copy">
+            <p class="mod-kicker"><span class="ic">🎯</span> MODULE 03 — DAILY ACQUISITION LIST</p>
+            <h3>Buy at private-party money, not auction money</h3>
+            <p>Your used-car or acquisition manager builds buy-boxes with the exact parameters they buy to — years, makes/models/trims and exclusions, max price and % of market, miles, drivetrain, radius, title rule, private-party-only, keywords, freshness, weekly target, budget per unit, assigned buyer. Every morning: a ranked list scored on price vs. market, miles, distance and seller signals, dealer spam and bait pricing already filtered. Buy or pass, outreach drafted in store voice, human-approved.</p>
+            <ul class="checks">
+              <li><span class="ck">✓</span> Full Buy-Box Builder — pause, edit, reassign per buyer</li>
+              <li><span class="ck">✓</span> Score breakdown on every target, not just a number</li>
+              <li><span class="ck">✓</span> Contacted → appraised → bought → retail outcome, cost per bought unit</li>
+            </ul>
+          </div>
+          <div class="mod-visual card">
+            <div class="table-scroll">
+              <table class="mini">
+                <thead><tr><th>Target</th><th>Asking</th><th>Score</th><th>Stage</th></tr></thead>
+                <tbody>
+                  <tr><td>Sample — 2020 F-150 XLT, private party</td><td>$27,500</td><td>88</td><td>New</td></tr>
+                  <tr><td>Sample — 2019 Silverado LT, private party</td><td>$24,900</td><td>84</td><td>Contacted</td></tr>
+                  <tr><td>Sample — 2021 Ram 1500 Big Horn</td><td>$29,800</td><td>81</td><td>New</td></tr>
+                  <tr><td>Sample — 2018 Tundra SR5</td><td>$26,400</td><td>77</td><td>Appraised</td></tr>
+                  <tr><td>Sample — 2022 Tacoma TRD Off-Road</td><td>$31,900</td><td>74</td><td>Passed</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="module-row flip">
+          <div class="mod-copy">
+            <p class="mod-kicker"><span class="ic">👥</span> MODULE 04 — PREVIOUS-BUYER OUTREACH</p>
+            <h3>Mine the customers you already sold</h3>
+            <p>Equity positions, lease maturities, orphan owners and service customers in aging trucks — segmented, worked as CRM tasks with a proven 60-second opener, and attributed from touch to deal. Consent, opt-outs and quiet hours gate every send.</p>
+            <ul class="checks">
+              <li><span class="ck">✓</span> Equity, lease-end, orphan and service segments</li>
+              <li><span class="ck">✓</span> TCPA consent + opt-out checks built in</li>
+              <li><span class="ck">✓</span> Touch → appointment → deal attribution</li>
+            </ul>
+          </div>
+          <div class="mod-visual card">
+            <div class="table-scroll">
+              <table class="mini">
+                <thead><tr><th>Segment</th><th>Audience</th><th>Appts</th><th>Deals</th></tr></thead>
+                <tbody>
+                  <tr><td>Equity — truck owners, 36–48 mo</td><td>Sample</td><td>—</td><td>—</td></tr>
+                  <tr><td>Lease maturities, next 90 days</td><td>Sample</td><td>—</td><td>—</td></tr>
+                  <tr><td>Orphan owners (salesperson left)</td><td>Sample</td><td>—</td><td>—</td></tr>
+                  <tr><td>Service — aging trucks, high miles</td><td>Sample</td><td>—</td><td>—</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="module-row">
+          <div class="mod-copy">
+            <p class="mod-kicker"><span class="ic">📣</span> MODULE 05 — CONTENT ENGINE</p>
+            <h3>Content that actually reaches people</h3>
+            <p>A people-first page mix proven in real dealership data: deliveries over spec dumps, one post a day — back-to-back posting kills reach — strongest post on Thursday, links in the first comment. Written, scheduled, measured.</p>
+            <ul class="checks">
+              <li><span class="ck">✓</span> 3 people : 1 inventory mix</li>
+              <li><span class="ck">✓</span> One post a day, timed to your page's data</li>
+              <li><span class="ck">✓</span> Offer posts that pull acquisition leads</li>
+            </ul>
+          </div>
+          <div class="mod-visual card">
+            <div class="table-scroll">
+              <table class="mini">
+                <thead><tr><th>Post</th><th>Day</th><th>Format</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td>Delivery — family takes home an Acadia</td><td>Thu</td><td>Photo</td><td>Scheduled</td></tr>
+                  <tr><td>Meet the team — service advisor story</td><td>Tue</td><td>Video</td><td>Draft</td></tr>
+                  <tr><td>We buy your car — equity offer</td><td>Wed</td><td>Photo</td><td>Scheduled</td></tr>
+                  <tr><td>Delivery — first truck, young buyer</td><td>Fri</td><td>Photo</td><td>Draft</td></tr>
+                  <tr><td>Fresh trade-in walk-around</td><td>Mon</td><td>Video</td><td>Draft</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ── Security ────────────────────────────────────────── -->
+    <section class="block dark-sec" id="security">
+      <div class="wrap">
+        <p class="kicker lime">🛡 SECURITY</p>
+        <h2 class="title" style="max-width:48rem;">You hand us customer data and your Facebook account. We treat it that way.</h2>
+        <p class="lede" style="max-width:42rem;">
+          Dealers have been burned by vendors who shared logins, scraped accounts into a ban, or held the customer
+          list hostage at churn. WorkedUp is built the other way: least-privilege access, a human approving every
+          send that commits a price or an appointment, and a paper trail you can open any time.
+        </p>
+        <p class="sec-pledge">Your data is <span class="lime">never sold</span>, <span class="lime">never used to train AI</span>, and it <span class="lime">leaves with you</span> — in the pilot agreement, not just on this page.</p>
+        <div class="sec-grid">
+          <div class="sec-item">
+            <p class="ic" style="margin:0;">🔑</p>
+            <h3>MFA + role-based access</h3>
+            <p>Multi-factor sign-in required for dealer admins. Owner/GM, GSM, used-car manager, salesperson and WorkedUp operator each see only what their job needs — salespeople see their own leads, the acquisition list stays with managers. No shared logins, ever.</p>
+          </div>
+          <div class="sec-item">
+            <p class="ic" style="margin:0;">🔒</p>
+            <h3>Your store, walled off</h3>
+            <p>Every record belongs to one store, and cross-store access is architecturally blocked — not just hidden in the interface. Data is encrypted in transit (TLS 1.2+) and at rest (AES-256), passwords hashed, secrets kept in a vault and rotated.</p>
+          </div>
+          <div class="sec-item">
+            <p class="ic" style="margin:0;">📜</p>
+            <h3>Audit log on every send</h3>
+            <p>Every message sent in your name, every price edit, delete and export: who did it, which store, before and after, and when. Dealer-visible, exportable. If our operator touched your data, you can see it — staff access is logged and time-boxed.</p>
+          </div>
+          <div class="sec-item">
+            <p class="ic" style="margin:0;">💬</p>
+            <h3>TCPA enforced in code</h3>
+            <p>Consent status stored per contact, STOP opt-outs honored automatically, quiet hours (8am–9pm local) and per-store suppression lists enforced by the system — not by someone remembering. CAN-SPAM basics on every email.</p>
+          </div>
+          <div class="sec-item">
+            <p class="ic" style="margin:0;">🙈</p>
+            <h3>Customer PII kept small</h3>
+            <p>We collect only what working a lead needs. Phone and email are masked in lists, and opening the full record is logged. No fake Facebook accounts, no credential sharing, no automation that puts your page at risk — connections run on your own accounts and you can revoke them any time.</p>
+          </div>
+          <div class="sec-item">
+            <p class="ic" style="margin:0;">🛡</p>
+            <h3>Honest about where we are</h3>
+            <p>Privacy policy, DPA and subprocessor list before the first pilot signs. If something goes wrong, affected stores hear from us within 72 hours with a post-mortem. SOC 2 Type I is on the roadmap after our first 10 stores, Type II after that — stated as roadmap until an auditor says otherwise. No fake badges.</p>
+          </div>
+        </div>
+        <div class="sec-actions">
+          <a class="btn btn-lime btn-lg" href="#book-demo">See it in a demo →</a>
+          <p class="fine" style="margin:0;">On exit, your data is returned or deleted within 30 days, certified in writing.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Integrations ────────────────────────────────────── -->
+    <section class="block" id="integrations">
+      <div class="wrap">
+        <p class="kicker">INTEGRATIONS · CRM + EMPLOYEE ACCESS</p>
+        <h2 class="title" style="max-width:48rem;">Leads land in the CRM you already run. Employees get exactly the access their job needs.</h2>
+        <div class="crm-strip">
+          <p>VinSolutions</p>
+          <p>eLead</p>
+          <p>DealerSocket</p>
+          <p>DriveCentric</p>
+          <p>ProMax</p>
+          <p>Facebook Marketplace</p>
+        </div>
+        <div class="cols3">
+          <div class="rule-item">
+            <h3 style="margin-top:0;">Tier 1 — ADF lead injection, live day one</h3>
+            <p>Every Marketplace, acquisition and equity conversation injects into your CRM as an ADF lead — source-tagged “WorkedUp Marketplace / Acquisition / Equity,” vehicle attached, transcript linked. Works with every major CRM, no partnership queue. Setup: your ADF endpoint + source name on a 10-minute call, verified with a test lead.</p>
+          </div>
+          <div class="rule-item">
+            <h3 style="margin-top:0;">Tier 2 — Certified API sync, roadmap</h3>
+            <p>Two-way sync — dedupe, activities, appointments, equity data — via VinSolutions (Cox), eLead/Fortellis (CDK), DealerSocket (Solera) and DriveCentric partner programs. Pursued after 10–25 stores prove volume, and labeled roadmap until then. Inventory feeds (website, vAuto, HomeNet) are the price authority from day one.</p>
+          </div>
+          <div class="rule-item">
+            <h3 style="margin-top:0;">Employee access, admin-controlled</h3>
+            <p>GSM/GM invites by email or text and assigns the role — Owner/GM, GSM, Used Car Manager, Acquisition Manager, Salesperson. Each employee sets password + MFA and connects their own Facebook. Salespeople see only their listings and leads; managers own buy-boxes and the buy list. When someone leaves, one deactivate ends access, flags their listings, and reassigns their leads.</p>
+          </div>
+        </div>
+        <div style="margin-top:2.5rem;display:flex;flex-wrap:wrap;gap:.75rem;">
+          <a class="btn btn-accent btn-lg" href="#book-demo">See CRM setup + test lead →</a>
+          <a class="btn btn-outline btn-lg" href="#modules">Build a buy-box</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Pricing ─────────────────────────────────────────── -->
+    <section class="block dark-sec" id="pricing">
+      <div class="wrap split center">
+        <div>
+          <p class="kicker lime">PRICING</p>
+          <h2 class="title">One extra sale and one acquired unit pays for the year.</h2>
+          <div class="price-rows">
+            <div class="price-row">
+              <span class="nm">Marketplace posting tools<span class="sub">Listings only — nobody works the leads</span></span>
+              <span class="amt">$39–$499/mo</span>
+            </div>
+            <div class="price-row">
+              <span class="nm">Acquisition software alone<span class="sub">One module, your team still works it</span></span>
+              <span class="amt">$599–$1,995/mo</span>
+            </div>
+            <div class="price-row ours">
+              <span class="nm">WorkedUp, full stack<span class="sub">All five modules, done for you</span></span>
+              <span class="amt">$1,497/mo</span>
+            </div>
+          </div>
+        </div>
+        <div class="pilot-card">
+          <div class="top">
+            <p class="lab">FOUNDING PILOT</p>
+            <span class="pill pill-green">3 stores</span>
+          </div>
+          <p class="price">$1,497<span>/month</span></p>
+          <ul>
+            <li><span class="ck">✓</span> All five modules + employee accounts, done for you</li>
+            <li><span class="ck">✓</span> Unlimited salesperson seats in the founding pilot</li>
+            <li><span class="ck">✓</span> 90-day pilot, founding rate locked 12 months</li>
+            <li><span class="ck">✓</span> No setup fee · month-to-month after the pilot</li>
+            <li><span class="ck">✓</span> Weekly proof report: conversations to sold</li>
+            <li><span class="ck">✓</span> Guarantee: 15 qualified conversations in month one or month two is free</li>
+          </ul>
+          <a class="btn btn-lg" href="#book-demo">Book a demo →</a>
+          <p class="fine">Non-competing markets only — one store per trade area.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── FAQ ─────────────────────────────────────────────── -->
+    <section class="block" id="faq">
+      <div class="wrap faq-wrap">
+        <h2 class="title">Questions a GSM asks</h2>
+        <div style="margin-top:2.5rem;">
+          <details class="faq">
+            <summary>Is this just another posting tool? <span class="chev">▾</span></summary>
+            <p>No. Posting is the commodity part and it is priced like one. WorkedUp's value is everything after the post: fast first response with a live-verified price, a real follow-up cadence, price-drop re-alerts, a collision guard, a daily acquisition list, and previous-buyer outreach — reported weekly on appointments and sold units.</p>
+          </details>
+          <details class="faq">
+            <summary>Whose accounts does it run on? <span class="chev">▾</span></summary>
+            <p>Yours. Listings and conversations run on the store's own accounts, and a human approves every send until you choose to automate a template. No fake accounts, no gray-area automation that puts your page at risk.</p>
+          </details>
+          <details class="faq">
+            <summary>How do leads get into our CRM? <span class="chev">▾</span></summary>
+            <p>From day one, via ADF/XML lead injection — VinSolutions, eLead, DealerSocket, DriveCentric and ProMax all accept it. You give us the store ADF endpoint and source name on a 10-minute setup call; we verify with a test lead. Certified two-way API sync is the scale-phase roadmap, labeled as such.</p>
+          </details>
+          <details class="faq">
+            <summary>How do acquisition managers search private party? <span class="chev">▾</span></summary>
+            <p>They build buy-boxes — years, makes/models/trims, exclusions, max price and % of market, miles, drivetrain, radius, clean-title rule, private-party-only dealer-spam filter, keywords, freshness, weekly target, budget and assigned buyer. Saved searches run through the manager's own connected account plus public private-party sources; no scraping logged-in accounts and no fake profiles, because that gets dealers banned. Targets arrive ranked with a score breakdown; the manager buys or passes, outreach is drafted for their approval, and outcomes track to retail.</p>
+          </details>
+          <details class="faq">
+            <summary>What happens when a salesperson leaves? <span class="chev">▾</span></summary>
+            <p>A manager deactivates them in Team: login ends instantly, Facebook disconnects, their Marketplace listings are flagged for removal or transfer, and open leads reassign to whoever the manager picks — all audit-logged. No more departed salesperson keeping the listings and the leads.</p>
+          </details>
+          <details class="faq">
+            <summary>What does the guarantee actually cover? <span class="chev">▾</span></summary>
+            <p>15 qualified conversations in month one, or month two is free. Conversations are what we control; appointments also depend on your pricing and inventory, so we do not pretend otherwise.</p>
+          </details>
+          <details class="faq">
+            <summary>Why only three pilot stores? <span class="chev">▾</span></summary>
+            <p>Because the wedge is a done-for-you outcome, not a login. Three stores get operator-level attention while the workflow proves itself in markets that do not compete with each other — or with us.</p>
+          </details>
+          <details class="faq">
+            <summary>Do salespeople need their own accounts? <span class="chev">▾</span></summary>
+            <p>Yes — that is the point. Every salesperson logs in, connects their own Facebook, and gets a 7:30am morning price report: prices to fix vs. the website, sold units to remove, new units ready to Auto-List. One approved click updates a price; managers see compliance % by salesperson instead of policing screenshots. Founding pilot includes unlimited seats.</p>
+          </details>
+          <details class="faq">
+            <summary>How secure is our customer data? <span class="chev">▾</span></summary>
+            <p>MFA for admins, role-based access so people see only their job, per-store tenant isolation, encryption in transit and at rest, and a dealer-visible audit log on every send, edit, delete and export. Your data is never sold and never used to train AI, and on exit it is returned or deleted within 30 days, certified in writing. SOC 2 is roadmap — Type I after our first 10 stores — and we say so plainly instead of flashing a badge we have not earned.</p>
+          </details>
+          <details class="faq">
+            <summary>What do you need from us to start? <span class="chev">▾</span></summary>
+            <p>Your website and doc-fee structure, your top used units, a CRM lead email, approved reply templates in your store's voice, buy-boxes from your used-car manager, and your previous-buyer list with a consent check. The onboarding checklist in the dashboard tracks each step.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Book a demo ─────────────────────────────────────── -->
+    <section class="block demo-sec" id="book-demo">
+      <div class="wrap demo-grid">
+        <div style="text-align:left;">
+          <svg width="52" height="52" viewBox="0 0 36 36" role="img" aria-label="WorkedUp logo"><rect x="0" y="0" width="36" height="36" rx="9" fill="#05284f"/><path d="M6.5 10.5 L11 25 L15.5 13.5 L19.8 25" fill="none" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.8 25 L26.5 9.5" fill="none" stroke="#92d81e" stroke-width="3.4" stroke-linecap="round"/><path d="M21.4 9.2 L26.7 9.2 L26.7 14.5" fill="none" stroke="#92d81e" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h2 class="title">Every lead. <span style="color:var(--lime-ink);">Worked.</span></h2>
+          <p class="lede" style="max-width:34rem;">See the exact dashboard running inside a working store — then decide if your Marketplace leads deserve the same. Tell us where to send the demo and we'll set it up. Founding pilot: 3 non-competing stores, $1,497/mo, 15 qualified conversations in month one or month two is free.</p>
+          <ul class="checks">
+            <li><span class="ck">✓</span> 20-minute walkthrough on your own inventory</li>
+            <li><span class="ck">✓</span> No setup fee, no long-term contract</li>
+            <li><span class="ck">✓</span> Your market checked for conflicts before we talk price</li>
+          </ul>
+        </div>
+        <form class="demo" id="demo-form">
+          <label>Your name
+            <input type="text" name="name" autocomplete="name" required placeholder="e.g. GSM or dealer principal" />
+          </label>
+          <label>Dealership
+            <input type="text" name="store" autocomplete="organization" required placeholder="Store name + city" />
+          </label>
+          <label>Work email
+            <input type="email" name="email" autocomplete="email" required placeholder="you@yourstore.com" />
+          </label>
+          <label>What should we show first?
+            <select name="interest">
+              <option>Marketplace leads worked to appointments</option>
+              <option>Employee price sync + Morning Report</option>
+              <option>Daily acquisition list / Buy-Box Builder</option>
+              <option>Previous-buyer equity outreach</option>
+              <option>The full platform</option>
+            </select>
+          </label>
+          <button type="submit" class="btn btn-accent btn-lg" style="width:100%;">Request my demo →</button>
+          <p class="fine">Submitting opens your email app with the request pre-written — nothing is sent until you hit send in your mail client.</p>
+          <p class="fine" id="demo-done" hidden>Your mail app should have opened with the demo request ready to send.</p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ── Footer ──────────────────────────────────────────── -->
+    <footer>
+      <div class="wrap foot-grid">
+        <div>
+          <a class="logo on-dark" href="#top" aria-label="WorkedUp home">
+            <svg width="34" height="34" viewBox="0 0 36 36" role="img" aria-label="WorkedUp logo"><rect x="0" y="0" width="36" height="36" rx="9" fill="#05284f"/><path d="M6.5 10.5 L11 25 L15.5 13.5 L19.8 25" fill="none" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.8 25 L26.5 9.5" fill="none" stroke="#92d81e" stroke-width="3.4" stroke-linecap="round"/><path d="M21.4 9.2 L26.7 9.2 L26.7 14.5" fill="none" stroke="#92d81e" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span><span class="word">Worked<span class="up">Up</span></span><span class="tag">Every lead. Worked.</span></span>
+          </a>
+          <p class="foot-desc">The done-for-you Marketplace, CRM lead-working, acquisition and equity platform for car dealerships.</p>
+          <p class="foot-desc" style="margin-top:.75rem;">workedupauto.com</p>
+        </div>
+        <nav aria-label="Platform">
+          <h4>Platform</h4>
+          <ul>
+            <li><a href="#price-sync">Morning Report</a></li>
+            <li><a href="#auto-list">Auto-List</a></li>
+            <li><a href="#modules">Sales Engine</a></li>
+            <li><a href="#modules">Lead Working</a></li>
+            <li><a href="#modules">Acquisition</a></li>
+            <li><a href="#modules">Outreach</a></li>
+            <li><a href="#modules">Content</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Company">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#platform">How it works</a></li>
+            <li><a href="#price-sync">Price Sync</a></li>
+            <li><a href="#integrations">Integrations</a></li>
+            <li><a href="#security">Security</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Get started">
+          <h4>Get started</h4>
+          <ul>
+            <li><a href="#book-demo">Book a demo</a></li>
+            <li><a href="#pricing">Founding pilot</a></li>
+            <li><a href="#security">Security standard</a></li>
+            <li><a href="#integrations">CRM setup</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="foot-base">
+        <div class="wrap">
+          <p>© 2026 WorkedUp. All rights reserved.</p>
+          <p>VinSolutions, eLead, DealerSocket, DriveCentric, ProMax and Facebook are trademarks of their owners. WorkedUp is an independent product.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Demo request: compose a pre-written email in the visitor's own mail
+      // client. This static page has no server to receive form posts, so
+      // nothing is transmitted until the visitor sends the email themselves.
+      document.getElementById('demo-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var f = e.target;
+        var name = f.name.value.trim();
+        var store = f.store.value.trim();
+        var email = f.email.value.trim();
+        var interest = f.interest.value;
+        var subject = 'WorkedUp demo request — ' + store;
+        var body = [
+          'Name: ' + name,
+          'Dealership: ' + store,
+          'Email: ' + email,
+          'Show first: ' + interest,
+          '',
+          'Please set up a 20-minute WorkedUp demo.'
+        ].join('\n');
+        window.location.href = 'mailto:arnoldcaleb617@gmail.com'
+          + '?subject=' + encodeURIComponent(subject)
+          + '&body=' + encodeURIComponent(body);
+        document.getElementById('demo-done').hidden = false;
+      });
+    </script>
+  </body>
+</html>
