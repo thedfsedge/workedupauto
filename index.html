@@ -246,10 +246,10 @@
       .sec-actions .fine { font-size: .875rem; color: var(--on-ink-dim); }
 
       /* integrations */
-      .crm-strip { margin: 2.5rem auto 0; max-width: 64rem; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem 2rem; text-align: center; align-items: center; }
-      @media (min-width: 768px) { .crm-strip { grid-template-columns: repeat(3, 1fr); } }
-      .crm-strip p { margin: 0; font-family: "Archivo", sans-serif; font-size: 1.25rem; font-weight: 800; letter-spacing: -.02em; color: var(--dim); }
-      @media (min-width: 768px) { .crm-strip p { font-size: 1.5rem; } }
+      .connect-strip { margin: 2.5rem auto 0; max-width: 64rem; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem 2rem; text-align: center; align-items: center; }
+      @media (min-width: 768px) { .connect-strip { grid-template-columns: repeat(3, 1fr); } }
+      .connect-strip p { margin: 0; font-family: "Archivo", sans-serif; font-size: 1.25rem; font-weight: 800; letter-spacing: -.02em; color: var(--dim); }
+      @media (min-width: 768px) { .connect-strip p { font-size: 1.5rem; } }
 
       /* pricing */
       .price-rows { margin-top: 2.5rem; font-size: 15px; }
@@ -326,7 +326,7 @@
           <a href="#price-sync">Compliance</a>
           <a href="#auto-list">Auto-List</a>
           <a href="#modules">Acquisition</a>
-          <a href="#integrations">CRM delivery</a>
+          <a href="#integrations">How it connects</a>
           <a href="#pricing">Pricing</a>
           <a href="#faq">FAQ</a>
         </nav>
@@ -585,7 +585,33 @@
 
         <div class="module-row">
           <div class="mod-copy">
-            <p class="mod-kicker"><span class="ic">🎯</span> MODULE 02 — ACQUISITION</p>
+            <p class="mod-kicker"><span class="ic">💬</span> MODULE 02 — FOLLOW-UPS</p>
+            <h3>No conversation dies quietly</h3>
+            <p>A buyer asks “is this available?”, your salesperson answers, and the thread goes quiet. The next day WorkedUp drafts the follow-up — still interested, still available, video or more photos on offer — and queues it for a human to approve. The send runs through the salesperson's own account, and the cadence stops the moment the buyer replies, the vehicle sells, or they opt out.</p>
+            <ul class="checks">
+              <li><span class="ck">✓</span> Next-day follow-ups, up to 3 touches per conversation</li>
+              <li><span class="ck">✓</span> Reply-owed queue — unanswered buyer messages surface first</li>
+              <li><span class="ck">✓</span> Every send human-approved, every send logged</li>
+            </ul>
+          </div>
+          <div class="mod-visual card">
+            <div class="table-scroll">
+              <table class="mini">
+                <thead><tr><th>Conversation</th><th>Vehicle</th><th>State</th></tr></thead>
+                <tbody>
+                  <tr><td>Buyer · Messenger</td><td>2022 Ram 3500 Longhorn</td><td>Reply owed</td></tr>
+                  <tr><td>Buyer · Messenger</td><td>2017 Silverado 2500HD</td><td>Follow-up due</td></tr>
+                  <tr><td>Buyer · Messenger</td><td>2024 Civic Sport</td><td>Follow-up due</td></tr>
+                  <tr><td>Buyer · Messenger</td><td>2022 Yukon Denali</td><td>Scheduled tomorrow</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="module-row">
+          <div class="mod-copy">
+            <p class="mod-kicker"><span class="ic">🎯</span> MODULE 03 — ACQUISITION</p>
             <h3>Buy at private-party money, not auction money</h3>
             <p>Your used-car or acquisition manager builds buy-boxes with the exact parameters they buy to — years, makes/models/trims and exclusions, max price and % of market, miles, drivetrain, radius, title rule, private-party-only, keywords, freshness, weekly target, budget per unit, assigned buyer. Every morning: a ranked list scored on price vs. market, miles, distance and seller signals, dealer spam and bait pricing already filtered. Buy or pass, outreach drafted in store voice, human-approved.</p>
             <ul class="checks">
@@ -616,24 +642,22 @@
     <!-- ── Integrations ────────────────────────────────────── -->
     <section class="block" id="integrations">
       <div class="wrap">
-        <p class="kicker">CRM DELIVERY + EMPLOYEE ACCESS</p>
-        <h2 class="title" style="max-width:48rem;">Facebook-first. CRM lead delivery via ADF today; deep CRM sync on the roadmap.</h2>
-        <div class="crm-strip">
-          <p>VinSolutions</p>
-          <p>eLead</p>
-          <p>DealerSocket</p>
-          <p>DriveCentric</p>
-          <p>ProMax</p>
+        <p class="kicker">HOW IT CONNECTS</p>
+        <h2 class="title" style="max-width:48rem;">Runs on your website feed and your team's own Facebook accounts. Nothing else to integrate.</h2>
+        <div class="connect-strip">
+          <p>Your website</p>
           <p>Facebook Marketplace</p>
+          <p>Messenger</p>
+          <p>Your team's accounts</p>
         </div>
         <div class="cols3">
           <div class="rule-item">
-            <h3 style="margin-top:0;">ADF lead delivery, live day one</h3>
-            <p>Marketplace conversations deliver into your CRM as ADF/XML leads — source-tagged “WorkedUp Marketplace,” vehicle attached. Works with every major CRM that accepts ADF email, no partnership queue. Setup: your ADF endpoint + source name on a 10-minute call, verified with a test lead. (Some CRMs, like DriveCentric, need the endpoint enabled on their side first.)</p>
+            <h3 style="margin-top:0;">Your website is the source of truth</h3>
+            <p>WorkedUp reads your store's own website feed — inventory, prices, sold status. That's what every listing is reconciled against, every day. No feed project, no vendor queue: if it's on your website, it's the number we hold your listings to.</p>
           </div>
           <div class="rule-item">
-            <h3 style="margin-top:0;">Deep CRM sync — roadmap, honestly</h3>
-            <p>Two-way API sync is not a current feature and we don't sell it as one. It's on the roadmap after the Facebook-first product proves itself in pilot stores. What is authority from day one: your website's inventory and prices — that's what compliance reconciles against.</p>
+            <h3 style="margin-top:0;">Conversations stay in Messenger</h3>
+            <p>Buyers message the salesperson's own account, and that's where the conversation lives. WorkedUp watches for threads that go quiet and queues the follow-up; the send runs through that same account, human-approved. This is a Facebook tool, start to finish.</p>
           </div>
           <div class="rule-item">
             <h3 style="margin-top:0;">Employee access, admin-controlled</h3>
@@ -641,7 +665,7 @@
           </div>
         </div>
         <div style="margin-top:2.5rem;display:flex;flex-wrap:wrap;gap:.75rem;">
-          <a class="btn btn-accent btn-lg" href="#book-demo">See ADF setup + test lead →</a>
+          <a class="btn btn-accent btn-lg" href="#book-demo">Book a demo →</a>
           <a class="btn btn-outline btn-lg" href="#modules">Build a buy-box</a>
         </div>
       </div>
@@ -702,10 +726,6 @@
             <p>Yours. Listings and conversations run on the store's own accounts, and a human approves every send until you choose to automate a template. No fake accounts, no gray-area automation that puts your page at risk.</p>
           </details>
           <details class="faq">
-            <summary>How do leads get into our CRM? <span class="chev">▾</span></summary>
-            <p>From day one, via ADF/XML lead injection — VinSolutions, eLead, DealerSocket, DriveCentric and ProMax all accept it. You give us the store ADF endpoint and source name on a 10-minute setup call; we verify with a test lead. Certified two-way API sync is the scale-phase roadmap, labeled as such.</p>
-          </details>
-          <details class="faq">
             <summary>How do acquisition managers search private party? <span class="chev">▾</span></summary>
             <p>They build buy-boxes — years, makes/models/trims, exclusions, max price and % of market, miles, drivetrain, radius, clean-title rule, private-party-only dealer-spam filter, keywords, freshness, weekly target, budget and assigned buyer. Saved searches run through the manager's own connected account plus public private-party sources; no scraping logged-in accounts and no fake profiles, because that gets dealers banned. Targets arrive ranked with a score breakdown; the manager buys or passes, outreach is drafted for their approval, and outcomes track to retail.</p>
           </details>
@@ -727,7 +747,7 @@
           </details>
           <details class="faq">
             <summary>What do you need from us to start? <span class="chev">▾</span></summary>
-            <p>Your website and doc-fee structure, your top used units, your salespeople connecting their own Facebook accounts, buy-boxes from your used-car manager, and your CRM's ADF lead email if you want lead delivery. The onboarding checklist in the dashboard tracks each step.</p>
+            <p>Your website and doc-fee structure, your top used units, your salespeople connecting their own Facebook accounts, and buy-boxes from your used-car manager. The onboarding checklist in the dashboard tracks each step.</p>
           </details>
         </div>
       </div>
@@ -806,7 +826,7 @@
           <ul>
             <li><a href="#book-demo">Book a demo</a></li>
             <li><a href="#pricing">Founding pilot</a></li>
-            <li><a href="#integrations">CRM lead delivery</a></li>
+            <li><a href="#integrations">How it connects</a></li>
           </ul>
         </nav>
       </div>
